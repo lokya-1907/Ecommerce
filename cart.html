@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart - E-Shop</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="header products-navbar">
+    <div class="navbar">
+      <div class="logo">🛒 E-Shop</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="products.html">🛍️ Products</a></li>
+          <li><a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+          <li><a href="login.html" id="authLink">👤 Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Cart Content -->
+  <div class="cart-page">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <div class="cart-total" id="cart-total">Total: ₹0</div>
+    <div style="text-align: right; margin-top: 1rem;">
+      <button class="remove-btn" onclick="emptyCart()">🧹 Empty Cart</button>
+      <button class="remove-btn order-btn" onclick="showOrderForm()">🛍️ Place Order</button>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="hideOrderForm()">&times;</span>
+      <h2>📦 Complete Your Order</h2>
+      <form id="order-form" onsubmit="placeOrder(event)">
+        <div class="form-group">
+          <label for="name">👤 Full Name:</label>
+          <input type="text" id="name" required placeholder="Enter your full name">
+        </div>
+        
+        <div class="form-group">
+          <label for="email">📧 Email:</label>
+          <input type="email" id="email" required placeholder="Enter your email">
+        </div>
+        
+        <div class="form-group">
+          <label for="phone">📱 Phone Number:</label>
+          <input type="tel" id="phone" required placeholder="Enter your phone number">
+        </div>
+
+        <div class="form-group">
+          <label for="address">🏠 Delivery Address:</label>
+          <textarea id="address" required placeholder="Enter your complete delivery address"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" style="flex:1; margin-right:0.5rem;">
+            <label for="state">🏷️ State:</label>
+            <input type="text" id="state" required placeholder="Enter state">
+          </div>
+          <div class="form-group" style="flex:1; margin-left:0.5rem;">
+            <label for="pincode">📮 Pincode:</label>
+            <input type="text" id="pincode" required placeholder="Enter pincode">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="landmark">📍 Landmark (optional):</label>
+          <input type="text" id="landmark" placeholder="E.g. Near City Mall, Opposite Park">
+        </div>
+
+        <div class="form-group">
+          <label for="payment">💳 Payment Method:</label>
+          <select id="payment" required>
+            <option value="">Select payment method</option>
+            <option value="cod">Cash on Delivery 💵</option>
+            <option value="card">Credit/Debit Card 💳</option>
+            <option value="upi">UPI 📱</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" onclick="hideOrderForm()">Cancel</button>
+          <button type="submit" class="confirm-btn">Confirm Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 E-Shop. Built with ❤️</p>
+  </footer>
+
+  <!-- Script -->
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const token = localStorage.getItem('token');
+      const user = JSON.parse(localStorage.getItem('user'));
+      
+      if (!token || !user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Update the auth link to show profile
+      const authLink = document.getElementById('authLink');
+      authLink.innerHTML = '👤 ' + user.name;
+      authLink.href = 'profile.html';
+    });
+  </script>
+</body>
+</html>
